@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Seatwork 1</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #001f3f;
+        }
+
+        .card {
+            border: 2px solid #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center">
+        <div class="card" style="max-width: 450px; width: 100%;">
+            <div class="card-body p-5">
+                <!-- User Icon -->
+                <div class="text-center mb-4">
+                    <svg width="80" height="80" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="stroke: #333; stroke-width: 1.5; fill: none;">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M 4 20 Q 4 14 12 14 Q 20 14 20 20"></path>
+                    </svg>
+                </div>
+
+                <!-- Page Title -->
+                <h1 class="text-center mb-4">Login</h1>
+
+                <!-- Description -->
+                <section class="mb-4">
+                    <h2 class="h6 text-center mb-2">Authentication Portal</h2>
+                    <p class="text-center small">
+                        Please enter your credentials to access the system. Your session information will be securely stored if you choose to stay logged in.
+                    </p>
+                </section>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="needs-validation">
+                    <!-- Username Field -->
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="username" 
+                            name="username" 
+                            placeholder="Enter username"
+                            required
+                        >
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input 
+                            type="password" 
+                            class="form-control" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter password"
+                            required
+                        >
+                    </div>
+
+                    <div class="mb-4 form-check">
+                        <input 
+                            type="checkbox" 
+                            class="form-check-input" 
+                            id="stayLoggedIn" 
+                            name="stayLoggedIn"
+                        >
+                        <label class="form-check-label" for="stayLoggedIn">
+                            Stay logged in
+                        </label>
+                    </div>
+
+
+                    <div class="d-grid gap-2 d-md-flex mb-4">
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">
+                            Login
+                        </button>
+                        <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="resetForm()">
+                            Cancel
+                        </button>
+                    </div>
+
+
+                    <div class="text-center">
+                        <a href="#" class="small" onclick="handleForgot(event)">
+                            Forgot username / password?
+                        </a>
+                    </div>
+                </form>
+
+                <!-- Feedback Section -->
+                <div id="feedbackSection" class="mt-4" style="display: none;">
+                    <p id="feedbackMessage" class="text-center mb-0"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const CORRECT_PASSWORD = "Ilovetomatoes1!";
+        let loginAttempts = 0;
+        const MAX_ATTEMPTS = 3;
+        let isAuthenticated = false;
+        let hasError = false;
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            if (username === '' || username.length === 0) {
+                window.alert('Username cannot be empty. Please enter a username.');
+                return;
+            }
+            
+            if (password === '' || password.length === 0) {
+                window.alert('Password cannot be empty. Please enter a password.');
+                return;
+            }
+            
+            if (password === CORRECT_PASSWORD) {
+                isAuthenticated = true;
+                hasError = false;
+                loginAttempts = 0;
+                displaySuccessMessage(username);
+                resetForm();
+            } else {
+                isAuthenticated = false;
+                hasError = true;
+                loginAttempts++;
+                displayErrorMessage();
+
+                if (loginAttempts >= MAX_ATTEMPTS) {
+                    window.alert('Too many login attempts. Please try again later or reset your password.');
+                    loginAttempts = 0;
+                }
+            }
+        });
+
+        function displaySuccessMessage(username) {
+            const feedbackSection = document.getElementById('feedbackSection');
+            const feedbackMessage = document.getElementById('feedbackMessage');
+            
+            if (username && username.length > 0) {
+                feedbackMessage.innerHTML = `<span class="text-success fw-bold">✓ Welcome, <strong>${username}</strong>! You have been successfully authenticated.</span>`;
+            } else {
+                feedbackMessage.innerHTML = `<span class="text-success fw-bold">✓ Authentication successful!</span>`;
+            }
+            
+            feedbackSection.style.display = 'block';
+            
+            if (isAuthenticated) {
+                window.alert(`Welcome ${username}!`);
+            }
+        }
+
+        function displayErrorMessage() {
+            window.alert('Incorrect username and/or password.');
+        }
+
+        function resetForm() {
+            document.getElementById('loginForm').reset();
+            document.getElementById('feedbackSection').style.display = 'none';
+            isAuthenticated = false;
+        }
+
+        function handleForgot(e) {
+            e.preventDefault();
+            window.alert('Please contact support to recover your account.');
+        }
+    </script>
+</body>
+</html>
